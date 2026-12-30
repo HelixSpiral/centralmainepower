@@ -1,4 +1,4 @@
-package centralmainepower_test
+package outage_test
 
 import (
 	"encoding/json"
