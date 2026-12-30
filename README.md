@@ -6,7 +6,9 @@ This is a simple package used to query the Central Maine Power website for infor
 ### Outage reports
 
 `Latest()` requests just the statewide report. To see towns, pass a county
-name as listed in that report. The names below are fictional.
+name as listed in that report. CMP lists county and town names in uppercase.
+The `Counties` lookup and the town name comparison below are case sensitive.
+The names are fictional.
 
 ```go
 client := centralmainepower.New(&centralmainepower.Config{})
@@ -14,17 +16,17 @@ report, err := client.Outage.Latest()
 if err != nil {
     return err
 }
-if _, listed := report.Counties["Fable"]; !listed {
+if _, listed := report.Counties["FABLE"]; !listed {
     return nil
 }
 
-towns, err := client.Outage.Towns("Fable")
+towns, err := client.Outage.Towns("FABLE")
 if err != nil {
     return err
 }
 for _, town := range towns {
     fmt.Println(town.Name, town.Total, town.WithoutPower)
-    if town.Name == "Fox & Owl" {
+    if town.Name == "FOX & OWL" {
         streets, err := town.Streets()
         if err != nil {
             return err
